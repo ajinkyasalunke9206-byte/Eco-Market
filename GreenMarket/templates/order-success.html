@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Confirmed | Green Market</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f7f9fb;
+}
+
+/* TOP BAR */
+.topbar {
+  background: #1e1e1e;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+/* BACK BUTTON */
+.back-btn {
+  background: none;
+  border: none;
+  color: #2e7d32;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.back-btn:hover {
+  text-decoration: underline;
+}
+
+
+/* SUCCESS CARD */
+.success-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 60px);
+}
+
+.success-card {
+  background: white;
+  width: 420px;
+  padding: 40px 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+}
+
+.icon {
+  width: 70px;
+  height: 70px;
+  background: #d4f8df;
+  color: #1fa44a;
+  font-size: 36px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 20px;
+}
+
+.success-card h1 {
+  margin-bottom: 10px;
+}
+
+.msg {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.details {
+  background: #f4f6f8;
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.details small {
+  font-size: 11px;
+  color: #777;
+}
+
+.green {
+  color: #1fa44a;
+}
+
+.btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  background: #1fa44a;
+  color: white;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <h3>Green Market</h3>
+</header>
+
+<main class="success-wrapper">
+  <div class="success-card">
+
+    <div class="icon">✔</div>
+
+    <h1>Order Confirmed!</h1>
+    <p class="msg">
+      Your booking has been successfully placed.<br>
+      We've notified the farmers, and your fresh produce
+      will arrive within 24 hours.
+    </p>
+
+  <div class="details">
+  <div>
+    <small>ORDER ID</small>
+    <strong id="orderId"></strong>
+  </div>
+  <div>
+    <small>TOTAL AMOUNT</small>
+    <strong class="green">₹ <span id="orderAmount"></span></strong>
+  </div>
+</div>
+
+
+
+    <button class="btn" onclick="goDashboard()">
+      Return to Dashboard
+    </button>
+
+  </div>
+</main>
+
+<script>
+  const amount = localStorage.getItem("lastOrderTotal");
+  const orderId = localStorage.getItem("lastOrderId");
+
+  document.getElementById("orderAmount").innerText = amount || "₹ 0";
+  document.getElementById("orderId").innerText = orderId || "GF-000000";
+
+  localStorage.removeItem("cart");
+
+  function goDashboard() {
+    window.location.href = "/home/"; 
+  }
+</script>
+</body>
+</html>

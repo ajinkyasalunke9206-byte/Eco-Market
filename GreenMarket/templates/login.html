@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Green Market | Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ... Keep your existing CSS style here ... */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { min-height: 100vh; background: linear-gradient(135deg, #e9f7ef, #fdfefe); display: flex; flex-direction: column; }
+    .header { text-align: center; padding: 18px 20px; background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+    .logo-area { display: flex; justify-content: center; }
+    .logo-area img { width: 280px; height: auto; margin: 0 auto; }
+    .brand-name { margin-top: 6px; color: #2e7d32; font-weight: 700; }
+    .tagline { color: #558b2f; font-size: 14px; }
+    .login-section { flex: 1; display: flex; justify-content: center; align-items: center; }
+    .login-card { background: white; width: 360px; padding: 35px; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); text-align: center; }
+    .login-card h1 { color: #2e7d32; }
+    .subtitle { color: #666; margin-bottom: 20px; }
+    .login-card input { width: 100%; padding: 12px 15px; margin: 10px 0; border-radius: 10px; border: 1px solid #ccc; }
+    .login-card input:focus { border-color: #66bb6a; outline: none; }
+    .login-card button { width: 100%; padding: 12px; margin-top: 15px; background: linear-gradient(135deg, #43a047, #66bb6a); border: none; border-radius: 30px; color: white; font-size: 16px; cursor: pointer; }
+    .login-card button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(67,160,71,0.3); }
+    .extra { margin-top: 15px; font-size: 14px; }
+    .extra a { color: #2e7d32; text-decoration: none; font-weight: 500; }
+    .footer { text-align: center; padding: 15px; background: #2e7d32; color: white; font-size: 14px; }
+    .footer small { display: block; margin-top: 5px; font-size: 12px; opacity: 0.9; }
+    .register-text { margin-top: 15px; font-size: 14px; color: #555; }
+    .register-text a { color: #2e7d32; font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo-area">
+    <img src="{% static 'IMAGES/Logo.jpeg' %}" alt="Green Market Logo">
+  </div>
+  <h2 class="brand-name">Green Market</h2>
+  <p class="tagline">Farm to Table, Direct 🌿</p>
+</header>
+
+<section class="login-section">
+  <div class="login-card">
+    <h1>Welcome</h1>
+    <p class="subtitle">Freshness starts here..</p>
+    
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="register-text">
+       New user? <a href="{% url 'register' %}">Register</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>🌱 Fresh Produce • 🚚 Fast Delivery • 🤝 Trusted Farmers</p>
+  <small>© 2026 Green Market. All rights reserved.</small>
+</footer>
+
+</body>
+</html>

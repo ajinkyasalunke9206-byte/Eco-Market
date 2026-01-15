@@ -1,0 +1,151 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Green Market | Get Started</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #e9f7ef, #ffffff);
+  text-align: center;
+}
+
+/* PAGE WRAPPER */
+.page-wrapper {
+  flex: 1;
+}
+
+/* HEADER */
+.header {
+  padding: 40px 20px 20px;
+}
+
+.logo {
+  width: 220px;        /* BIG LOGO */
+  margin-bottom: 15px;
+}
+
+.header h1 {
+  color: #2e7d32;
+  font-weight: 700;
+  font-size: 36px;
+}
+
+.tagline {
+  color: #558b2f;
+  font-size: 16px;
+}
+
+/* HERO */
+.hero {
+  margin-top: 30px;
+}
+
+.hero h2 {
+  font-size: 38px;
+  color: #2e7d32;
+}
+
+.hero p {
+  margin: 15px 0;
+  color: #555;
+  font-size: 17px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 15px 40px;
+  background: linear-gradient(135deg, #43a047, #66bb6a);
+  color: white;
+  text-decoration: none;
+  border-radius: 35px;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.07);
+}
+
+/* FEATURES */
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 80px 0 40px; /* TWO FINGERS DOWN */
+  flex-wrap: wrap;
+}
+
+.box {
+  background: white;
+  padding: 35px 30px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  font-size: 48px;   /* BIG ICONS */
+  width: 240px;
+}
+
+.box span {
+  display: block;
+  margin-top: 15px;
+  font-size: 16px;
+  color: #2e7d32;
+  font-weight: 500;
+}
+
+/* FOOTER */
+.footer {
+  background: #2e7d32;
+  color: white;
+  padding: 15px;
+  font-size: 14px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <header class="header">
+    <img src="{% static 'IMAGES/Logo.jpeg' %}" class="logo" alt="Green Market Logo">
+    <h1>Green Market</h1>
+    <p class="tagline">From Farm to Basket , Find it all at the Green Market...🌿</p>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">  
+    <h2>Fresh Fruits & Vegetables</h2>
+    <p>Support farmers • Eat healthy • Live green</p>
+    <a href="/login" class="btn">Get Started</a>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="box">🌱<span>100% Fresh Produce</span></div>
+    <div class="box">🚚<span>Fast Delivery</span></div>
+    <div class="box">🤝<span>Trusted Farmers</span></div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© 2026 Green Market | Eat Green, Live Clean</p>
+</footer>
+
+</body>
+</html>
